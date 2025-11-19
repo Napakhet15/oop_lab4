@@ -71,6 +71,37 @@ class SwimmingCreature(Creature):
             target.hp = 0
         print(f"{target.name} HP is now {target.hp}")
 
+# ===============================
+# FireCreature Branch 
+# ===============================
+
+class FireCreature(Creature):
+    def __init__(self, name, hp, attack_power, fire_power=0):
+        super().__init__(name, hp, attack_power)
+        self.fire_power = fire_power
+        self.temperature = 0  # attribute ที่เทสต์เรียก
+
+    def charge_fire(self, amount):
+        print(f"{self.name} charges fire by {amount}.")
+        self.fire_power += amount
+
+    def heat(self, amount):
+        print(f"{self.name} is heated to {amount}.")
+        self.temperature = amount
+
+    def attack(self, target):
+        if not self.is_alive():
+            print(f"{self.name} cannot attack because it is defeated.")
+            return
+
+        print(f"{self.name} attacks with fire power {self.fire_power}!")
+        damage = self.attack_power + self.fire_power
+        print(f"It burns {target.name} for {damage} damage!")
+
+        target.hp -= damage
+        if target.hp < 0:
+            target.hp = 0
+        print(f"{target.name} HP is now {target.hp}")
 
 if __name__ == "__main__":
     print("=== Creature Class Tests ===\n")
@@ -146,4 +177,17 @@ if __name__ == "__main__":
     print(f"Dummy HP should be 33 → Actual: {dummy.hp}")
     print()
     print("=== Tests Completed ===")
+    print()
+
+    print("=== FireCreature Tests ===\n")
+    flame = FireCreature("Blaze Drake", 60, 10)
+    flame.heat(30)
+    print(f"Temperature should be 30 → Actual: {flame.temperature}")
+
+    dummy = Creature("Practice Dummy", 50, 0)
+    flame.attack(dummy)
+    print(f"Dummy HP should be 40 → Actual: {dummy.hp}")
+    dummy.attack(flame)
+    print()
+    print("\n=== Tests Completed ===\n")
     print()
